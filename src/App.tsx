@@ -649,29 +649,8 @@ const Home = () => {
         </div>
       </section>
 
-      {/* 5. THE TRUST: Testimonials */}
-      <section className="py-16 md:py-24 px-6 bg-brand-lime border-y-2 border-brand-black">
-        <div className="max-w-[1600px] mx-auto">
-          <h2 className="text-3xl md:text-6xl mb-12 md:mb-16">WHAT CLIENTS SAY</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {[
-              { name: "Sarah Jenkins", role: "CEO, TechFlow", quote: "HolonCode transformed our legacy system into a high-performance AI-driven platform. Their brutalist design is exactly what we needed to stand out." },
-              { name: "Marcus Chen", role: "Founder, EcoStream", quote: "The AI agents they built for our customer support have reduced our response time by 80%. Truly a game changer for our business." }
-            ].map((t, i) => (
-              <div key={i} className="card-brutalist bg-white p-6 md:p-8">
-                <div className="flex gap-1 mb-6">
-                  {[...Array(5)].map((_, i) => <Zap key={i} className="w-4 h-4 md:w-5 md:h-5 text-brand-lime fill-brand-black" />)}
-                </div>
-                <p className="text-lg md:text-xl mb-8 font-medium italic">"{t.quote}"</p>
-                <div>
-                  <p className="font-display font-bold uppercase text-sm md:text-base">{t.name}</p>
-                  <p className="text-gray-500 text-[10px] md:text-sm font-bold uppercase">{t.role}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* 5. THE TRUST: Testimonials — removed placeholder quotes. Add real ones
+          (name, company, LinkedIn link) here once clients give them. */}
 
       {/* 6. THE METHOD: How We Work */}
       <section className="py-16 md:py-24 px-6">
@@ -1146,7 +1125,7 @@ const SEOPage = () => {
   ];
 
   const stats = [
-    { value: "+200%", label: "Avg. Organic Growth" },
+    { value: "90-Day", label: "SEO Roadmap" },
     { value: "Top 3", label: "Target Rankings" },
     { value: "50+", label: "Tools & Signals Used" },
     { value: "0", label: "Black-Hat Tactics" },
@@ -1193,8 +1172,8 @@ const SEOPage = () => {
               </motion.div>
               <motion.div animate={{ y: [0, -6, 0] }} transition={{ duration: 3.5, repeat: Infinity }}
                 className="absolute top-6 left-0 bg-white border-2 border-brand-black rounded-2xl px-4 py-3 shadow-brutalist">
-                <p className="font-display font-black uppercase text-[10px] text-gray-400">Avg. Traffic Lift</p>
-                <p className="font-display font-black text-xl md:text-2xl">+200%</p>
+                <p className="font-display font-black uppercase text-[10px] text-gray-400">Free Audit</p>
+                <p className="font-display font-black text-xl md:text-2xl">200-Point</p>
               </motion.div>
               <motion.div animate={{ y: [0, 8, 0] }} transition={{ duration: 4, repeat: Infinity }}
                 className="absolute bottom-6 right-0 bg-brand-lime border-2 border-brand-black rounded-2xl px-4 py-3 shadow-brutalist">
@@ -1389,10 +1368,10 @@ const SoftwarePage = () => {
   ];
 
   const stats = [
-    { value: "99.9%", label: "Uptime SLA" },
+    { value: "100%", label: "Source Code Yours" },
     { value: "API-First", label: "Architecture" },
     { value: "0", label: "Templates Used" },
-    { value: ">1M", label: "Req / Day Capable" },
+    { value: "60-Day", label: "Post-Launch Support" },
   ];
 
   return (
@@ -1436,8 +1415,8 @@ const SoftwarePage = () => {
               </motion.div>
               <motion.div animate={{ y: [0, -6, 0] }} transition={{ duration: 3.5, repeat: Infinity }}
                 className="absolute top-6 left-0 bg-white border-2 border-brand-black rounded-2xl px-4 py-3 shadow-brutalist">
-                <p className="font-display font-black uppercase text-[10px] text-gray-400">Uptime SLA</p>
-                <p className="font-display font-black text-xl md:text-2xl">99.9%</p>
+                <p className="font-display font-black uppercase text-[10px] text-gray-400">Post-Launch Support</p>
+                <p className="font-display font-black text-xl md:text-2xl">60 Days</p>
               </motion.div>
               <motion.div animate={{ y: [0, 8, 0] }} transition={{ duration: 4, repeat: Infinity }}
                 className="absolute bottom-6 right-0 bg-brand-lime border-2 border-brand-black rounded-2xl px-4 py-3 shadow-brutalist">
@@ -1632,10 +1611,10 @@ const AIPage = () => {
   ];
 
   const stats = [
-    { value: "80%", label: "Tasks Automated" },
+    { value: "EN·HI·GU", label: "Languages" },
     { value: "24/7", label: "Always Available" },
     { value: "5+", label: "Platforms Supported" },
-    { value: "<200ms", label: "Response Time" },
+    { value: "Built-in", label: "Human Handoff" },
   ];
 
   return (
@@ -1678,8 +1657,8 @@ const AIPage = () => {
               </motion.div>
               <motion.div animate={{ y: [0, -6, 0] }} transition={{ duration: 3.5, repeat: Infinity }}
                 className="absolute top-6 left-0 bg-white border-2 border-brand-black rounded-2xl px-4 py-3 shadow-brutalist">
-                <p className="font-display font-black uppercase text-[10px] text-gray-400">Tasks Automated</p>
-                <p className="font-display font-black text-xl md:text-2xl">80%</p>
+                <p className="font-display font-black uppercase text-[10px] text-gray-400">Speaks</p>
+                <p className="font-display font-black text-xl md:text-2xl">EN · HI · GU</p>
               </motion.div>
               <motion.div animate={{ y: [0, 8, 0] }} transition={{ duration: 4, repeat: Infinity }}
                 className="absolute bottom-6 right-0 bg-brand-lime border-2 border-brand-black rounded-2xl px-4 py-3 shadow-brutalist">
@@ -1853,7 +1832,7 @@ const ServicePage = () => {
       color: "bg-orange-50",
       accent: "text-orange-600",
       techStack: ["Google Analytics 4", "Search Console", "Ahrefs", "Semrush", "Screaming Frog"],
-      metrics: ["+200% Organic Traffic", "Top 3 Rankings", "Lower CAC", "Higher LTV"]
+      metrics: ["200-Point Audit", "90-Day Roadmap", "Monthly Reporting", "White-Hat Only"]
     },
     "software": {
       title: "Custom Software",
@@ -1865,7 +1844,7 @@ const ServicePage = () => {
       color: "bg-purple-50",
       accent: "text-purple-600",
       techStack: ["Python/Django", "Go", "Docker", "Kubernetes", "AWS/GCP", "Redis"],
-      metrics: ["99.9% Uptime", "Scalable Architecture", "Secure by Design", "API-First"]
+      metrics: ["Full Source Code", "Scalable Architecture", "Secure by Design", "API-First"]
     },
     "ai": {
       title: "AI Solutions",
@@ -1877,7 +1856,7 @@ const ServicePage = () => {
       color: "bg-brand-cream",
       accent: "text-brand-lime",
       techStack: ["OpenAI/Gemini", "LangChain", "Pinecone", "Python", "FastAPI", "Twilio"],
-      metrics: ["80% Task Automation", "24/7 Availability", "Instant Response", "Multilingual Support"]
+      metrics: ["Human Handoff", "24/7 Availability", "Instant Response", "Multilingual Support"]
     }
   };
 
