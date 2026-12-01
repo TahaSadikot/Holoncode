@@ -12,7 +12,7 @@ import {
   useParams,
   useLocation
 } from "react-router-dom";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, lazy, Suspense, type ReactNode } from "react";
 import { 
   Code2, 
   Search, 
@@ -2135,15 +2135,35 @@ const PortfolioPage = () => {
   );
 };
 
+// Standalone lab-code viewer (/mad); loaded on demand so it never weighs down the main site.
+const MadPage = lazy(() => import("./mad/MadPage"));
+
+// Navbar, footer and chat button are hidden on the standalone /mad page.
+const SiteChrome = ({ children }: { children: ReactNode }) => {
+  const { pathname } = useLocation();
+  if (pathname === "/mad" || pathname.startsWith("/mad/")) return null;
+  return <>{children}</>;
+};
+
 export default function App() {
   return (
     <Router>
       <div className="min-h-screen selection:bg-brand-lime selection:text-brand-black">
         <ScrollToTop />
         <ScrollToHash />
-        <Navbar />
+        <SiteChrome>
+          <Navbar />
+        </SiteChrome>
         <AnimatePresence mode="wait">
           <Routes>
+            <Route
+              path="/mad"
+              element={
+                <Suspense fallback={<div className="p-10 text-center text-sm">Loading code viewer...</div>}>
+                  <MadPage />
+                </Suspense>
+              }
+            />
             <Route path="/" element={<Home />} />
             <Route path="/portfolio" element={<PortfolioPage />} />
             <Route path="/service/web-dev" element={<WebDevPage />} />
@@ -2153,8 +2173,10 @@ export default function App() {
             <Route path="/service/:id" element={<ServicePage />} />
           </Routes>
         </AnimatePresence>
-        <Footer />
-        <WhatsAppButton />
+        <SiteChrome>
+          <Footer />
+          <WhatsAppButton />
+        </SiteChrome>
       </div>
     </Router>
   );

@@ -1,0 +1,240 @@
+/* Styles for the standalone /mad code viewer. Everything is scoped to .mad-root.
+   Kept inside the `components` layer so Tailwind utilities (hidden, lg:hidden, ...) still win. */
+@layer theme, base, components, utilities;
+
+@layer components {
+.mad-root {
+  --mad-bg: #f6f7f9;
+  --mad-panel: #ffffff;
+  --mad-border: #e2e5ea;
+  --mad-text: #1f2430;
+  --mad-muted: #6b7280;
+  --mad-accent: #c3562e;
+  --mad-accent-soft: #fbece6;
+  --mad-code-bg: #fbfbfc;
+  --mad-code-text: #24292f;
+  --mad-line-no: #9aa1ac;
+  --mad-hit: #fff3bf;
+
+  --tk-comment: #6a737d;
+  --tk-string: #0a7a3d;
+  --tk-keyword: #b3265e;
+  --tk-type: #7a3fb0;
+  --tk-number: #b35900;
+  --tk-annotation: #9a6700;
+  --tk-fn: #0b62c4;
+  --tk-tag: #b3265e;
+  --tk-attr: #0b62c4;
+
+  background: var(--mad-bg);
+  color: var(--mad-text);
+  min-height: 100vh;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.mad-root[data-theme="dark"] {
+  --mad-bg: #0f1218;
+  --mad-panel: #161a22;
+  --mad-border: #262c38;
+  --mad-text: #e6e9ef;
+  --mad-muted: #8b94a5;
+  --mad-accent: #ee8a63;
+  --mad-accent-soft: #2a1d18;
+  --mad-code-bg: #11151c;
+  --mad-code-text: #d6dbe4;
+  --mad-line-no: #566073;
+  --mad-hit: #4a3f12;
+
+  --tk-comment: #7d8590;
+  --tk-string: #7ee2a8;
+  --tk-keyword: #ff7b9c;
+  --tk-type: #c9a0ff;
+  --tk-number: #ffb86b;
+  --tk-annotation: #e3b341;
+  --tk-fn: #79c0ff;
+  --tk-tag: #ff7b9c;
+  --tk-attr: #79c0ff;
+}
+
+/* The main site forces "Archivo Black" and uppercase headings on everything; undo that here. */
+.mad-root,
+.mad-root * {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.mad-root h1,
+.mad-root h2,
+.mad-root h3,
+.mad-root h4 {
+  text-transform: none;
+  letter-spacing: normal;
+  line-height: 1.25;
+  font-weight: 700;
+}
+.mad-root .mad-code,
+.mad-root .mad-code *,
+.mad-root .mad-mono {
+  font-family: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, Menlo, monospace;
+}
+
+.mad-root button {
+  cursor: pointer;
+}
+
+.mad-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--mad-border);
+  border-radius: 8px;
+  background: var(--mad-panel);
+  color: var(--mad-text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: background 0.15s, border-color 0.15s;
+}
+.mad-btn:hover:not(:disabled) {
+  border-color: var(--mad-accent);
+}
+.mad-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.mad-btn-primary {
+  background: var(--mad-accent);
+  border-color: var(--mad-accent);
+  color: #fff;
+}
+.mad-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+/* Sidebar */
+.mad-sidebar {
+  background: var(--mad-panel);
+  border-right: 1px solid var(--mad-border);
+}
+.mad-search {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--mad-border);
+  border-radius: 8px;
+  background: var(--mad-bg);
+  color: var(--mad-text);
+  font-size: 13px;
+  outline: none;
+}
+.mad-search:focus {
+  border-color: var(--mad-accent);
+}
+.mad-group-btn {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--mad-text);
+}
+.mad-group-btn:hover {
+  background: var(--mad-bg);
+}
+.mad-group-btn[data-active="true"] {
+  background: var(--mad-accent-soft);
+}
+.mad-week {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--mad-muted);
+}
+.mad-section-title {
+  margin: 10px 10px 2px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mad-muted);
+}
+.mad-file-btn {
+  display: block;
+  width: 100%;
+  padding: 4px 10px 4px 18px;
+  border-radius: 6px;
+  text-align: left;
+  font-size: 12.5px;
+  color: var(--mad-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mad-file-btn:hover {
+  background: var(--mad-bg);
+}
+.mad-file-btn[data-active="true"] {
+  background: var(--mad-accent);
+  color: #fff;
+}
+
+/* Viewer */
+.mad-card {
+  background: var(--mad-panel);
+  border: 1px solid var(--mad-border);
+  border-radius: 12px;
+}
+.mad-code {
+  background: var(--mad-code-bg);
+  color: var(--mad-code-text);
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-x: auto;
+  border-radius: 0 0 12px 12px;
+  padding: 10px 0;
+  tab-size: 4;
+}
+.mad-line {
+  display: flex;
+  min-width: max-content;
+  padding-right: 16px;
+}
+.mad-line[data-hit="true"] {
+  background: var(--mad-hit);
+}
+.mad-ln {
+  flex: 0 0 auto;
+  width: 3.4em;
+  padding-right: 1em;
+  text-align: right;
+  color: var(--mad-line-no);
+  user-select: none;
+}
+.mad-lc {
+  white-space: pre;
+}
+
+.tk-comment { color: var(--tk-comment); font-style: italic; }
+.tk-string { color: var(--tk-string); }
+.tk-keyword { color: var(--tk-keyword); font-weight: 600; }
+.tk-type { color: var(--tk-type); }
+.tk-number { color: var(--tk-number); }
+.tk-annotation { color: var(--tk-annotation); }
+.tk-fn { color: var(--tk-fn); }
+.tk-tag { color: var(--tk-tag); }
+.tk-attr { color: var(--tk-attr); }
+
+.mad-result {
+  display: block;
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 8px;
+  text-align: left;
+}
+.mad-result:hover {
+  background: var(--mad-bg);
+}
+}

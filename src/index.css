@@ -1,5 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap');
 @import "tailwindcss";
+/* The /mad page embeds Kotlin source files as text; don't scan them for utility class names. */
+@source not "./mad/code";
 
 @theme {
   --font-sans: "Archivo Black", sans-serif;
