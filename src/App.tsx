@@ -2137,11 +2137,15 @@ const PortfolioPage = () => {
 
 // Standalone lab-code viewer (/mad); loaded on demand so it never weighs down the main site.
 const MadPage = lazy(() => import("./mad/MadPage"));
+// Taha's personal portfolio (/taha-sadikot); also standalone and loaded on demand.
+const TahaPage = lazy(() => import("./taha/TahaPage"));
 
-// Navbar, footer and chat button are hidden on the standalone /mad page.
+const STANDALONE_PATHS = ["/mad", "/taha-sadikot"];
+
+// Navbar, footer and chat button are hidden on the standalone pages.
 const SiteChrome = ({ children }: { children: ReactNode }) => {
   const { pathname } = useLocation();
-  if (pathname === "/mad" || pathname.startsWith("/mad/")) return null;
+  if (STANDALONE_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`))) return null;
   return <>{children}</>;
 };
 
@@ -2161,6 +2165,14 @@ export default function App() {
               element={
                 <Suspense fallback={<div className="p-10 text-center text-sm">Loading code viewer...</div>}>
                   <MadPage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/taha-sadikot"
+              element={
+                <Suspense fallback={<div style={{ minHeight: "100vh", background: "#f3efe7" }} />}>
+                  <TahaPage />
                 </Suspense>
               }
             />

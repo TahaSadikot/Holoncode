@@ -1,5 +1,6 @@
 {
   "rewrites": [
+    { "source": "/taha-sadikot", "destination": "/taha-sadikot.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

@@ -15,6 +15,15 @@ export default defineConfig(({mode}) => {
         '@': path.resolve(__dirname, '.'),
       },
     },
+    build: {
+      rollupOptions: {
+        // Second HTML entry so /taha-sadikot gets its own title and link-preview tags.
+        input: {
+          main: path.resolve(__dirname, 'index.html'),
+          taha: path.resolve(__dirname, 'taha-sadikot.html'),
+        },
+      },
+    },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modifyâfile watching is disabled to prevent flickering during agent edits.
